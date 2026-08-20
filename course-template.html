@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 소개</title>
+<style>
+:root{
+  --accent:#1565d8; --accent-deep:#0f4ba8; --accent-soft:#e9f0fe;
+  --point:#ff7a45; --point-soft:#fff2ea;
+  --bg:#f7f8fb; --surface:#fff; --line:#e2e7f0; --line-soft:#eef1f7;
+  --ink:#161d29; --ink-soft:#4d5769; --ink-faint:#8590a3;
+  --warn:#b8860b; --warn-bg:#fffbf0; --warn-line:#f0e0b8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+.en{color:var(--ink-faint);font-size:.86em;font-weight:500}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px}
+.nav b{font-size:1rem;letter-spacing:-.02em;white-space:nowrap}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav a{color:var(--ink-soft);text-decoration:none;font-size:.87rem;font-weight:650;
+  padding:6px 11px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+
+/* hero */
+.hero{padding:58px 0 46px;background:
+  radial-gradient(760px 300px at 10% -18%, var(--accent-soft) 0%, rgba(255,255,255,0) 62%),
+  radial-gradient(640px 280px at 92% -12%, var(--point-soft) 0%, rgba(255,255,255,0) 58%), var(--bg);
+  border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:.8rem;
+  font-weight:700;color:var(--ink-soft)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--point)}
+h1{font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.2;letter-spacing:-.035em;margin:16px 0 0;font-weight:800}
+h1 .sub-en{display:block;font-size:.42em;font-weight:600;color:var(--ink-faint);
+  letter-spacing:0;margin-top:8px}
+.catch{margin:16px 0 0;font-size:clamp(1.1rem,3vw,1.45rem);font-weight:750;
+  color:var(--accent);letter-spacing:-.02em;line-height:1.45}
+.lede{margin:14px 0 0;max-width:600px;color:var(--ink-soft);font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:11px;
+  padding:9px 15px;font-size:.88rem}
+.chip b{font-weight:750}
+.chip span{color:var(--ink-faint);font-size:.8rem;font-weight:700;margin-right:7px}
+
+/* sections */
+section{padding:52px 0}
+section:nth-of-type(even){background:var(--surface);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:24px}
+.kicker{font-size:.73rem;font-weight:800;letter-spacing:.15em;color:var(--point);
+  text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(1.3rem,3.4vw,1.75rem);margin:0 0 8px;letter-spacing:-.028em;font-weight:800}
+.sec-head p{margin:0;color:var(--ink-soft);max-width:620px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:24px 26px}
+section:nth-of-type(even) .card{background:var(--bg)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.prose{font-size:1.01rem;color:var(--ink-soft)}
+.prose p{margin:0 0 12px}
+.prose p:last-child{margin:0}
+
+/* 목표 카드 */
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px}
+section:nth-of-type(even) .goal{background:var(--bg)}
+.goal .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
+  background:var(--accent-soft);color:var(--accent-deep);font-weight:800;font-size:.85rem;margin-bottom:11px}
+.goal p{margin:0;font-size:.96rem;color:var(--ink-soft)}
+.goal h3{margin:0 0 5px;font-size:1rem;font-weight:750;letter-spacing:-.015em}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:800;background:var(--bg);border-bottom:1px solid var(--line)}
+section:nth-of-type(even) th{background:var(--surface)}
+td.wk{font-weight:800;color:var(--accent-deep);width:64px;white-space:nowrap}
+td.topic{font-weight:700}
+tfoot td{font-weight:800;border-top:1px solid var(--line);border-bottom:0;background:var(--accent-soft)}
+.table-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+section:nth-of-type(even) .table-scroll{background:var(--bg)}
+.table-scroll table{min-width:520px}
+
+/* 평가 바 */
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+/* 교수 */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.avatar{width:76px;height:76px;border-radius:19px;background:var(--accent-soft);
+  display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:var(--accent-deep)}
+.prof-meta{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:5px;font-size:.92rem}
+.prof-meta span{color:var(--ink-faint);font-weight:700;display:inline-block;min-width:56px}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 2px;font-weight:750;font-size:1rem;
+  list-style:none;display:flex;gap:11px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--accent);font-weight:800;flex:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--ink-faint);font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq .a{display:flex;gap:11px;padding:0 2px 18px;color:var(--ink-soft);font-size:.96rem}
+.faq .a::before{content:"A";color:var(--point);font-weight:800;flex:none}
+
+/* 문의 */
+.contact{background:var(--ink);color:#fff;border-radius:18px;padding:32px 34px;
+  display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center}
+.contact h2{color:#fff;margin:0 0 5px;font-size:1.4rem}
+.contact p{margin:0;color:#aeb8ca;font-size:.95rem}
+.contact .rows{display:grid;gap:5px;font-size:.98rem;font-weight:650}
+.contact .rows span{color:#8b97ad;font-weight:700;font-size:.8rem;display:inline-block;min-width:74px}
+
+/* ── 자리표시자 (미입력 항목) ─────────────────────── */
+.ph{border:1.5px dashed #c3cede;border-radius:13px;padding:18px 20px;background:#fafbfe;
+  color:var(--ink-faint);font-size:.93rem}
+.ph b{display:block;color:var(--accent-deep);font-weight:800;font-size:.88rem;margin-bottom:4px}
+.ph b::before{content:"◇ ";}
+.ph em{font-style:normal;color:#9aa5b8;font-size:.87rem}
+.ph-inline{display:inline-block;border:1.5px dashed #c3cede;border-radius:7px;
+  padding:1px 9px;color:#9aa5b8;font-size:.88rem;font-weight:650;background:#fafbfe}
+.hero .ph{background:rgba(255,255,255,.7)}
+
+/* ── 제작 현황 패널 (완성 후 삭제) ────────────────── */
+.build{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:15px;padding:22px 24px}
+.build h3{margin:0 0 4px;font-size:1.02rem;font-weight:800;color:#8a6510}
+.build>p{margin:0 0 14px;font-size:.9rem;color:#8a6510}
+.build .meter{height:9px;border-radius:99px;background:#f0e0b8;overflow:hidden;margin-bottom:16px}
+.build .meter i{display:block;height:100%;background:#d9a52a}
+.build ul{margin:0;padding-left:20px;font-size:.9rem;color:#7a5a17;columns:2;column-gap:26px}
+.build li{margin-bottom:3px;break-inside:avoid}
+.build .done{color:#3f7d4e;font-weight:700;font-size:.92rem;margin:0}
+
+footer{padding:34px 0 56px;text-align:center;color:var(--ink-faint);font-size:.84rem}
+
+@media (max-width:820px){ .g3{grid-template-columns:1fr} }
+@media (max-width:640px){
+  section{padding:38px 0}
+  .g2{grid-template-columns:1fr}
+  .card{padding:20px}
+  .prof{grid-template-columns:1fr}
+  .nav ul{display:none}
+  .build ul{columns:1}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  .nav,.build,.faq summary::after{display:none}
+  body{background:#fff}
+  .faq details{open:true}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <b id="navTitle"></b>
+  <ul id="navList"></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap" id="hero"></div></header>
+
+<main id="main"></main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<script>
+/* =====================================================================
+   강의 소개 페이지 — 기본 틀
+
+   ▶ 내용은 아래 COURSE 객체 한 곳만 채우면 됩니다.
+     빈 문자열("")이나 빈 배열([])로 두면 화면에 점선 자리표시자가 나타나
+     무엇이 아직 안 채워졌는지 바로 보입니다.
+
+   ▶ SECTIONS에서 필요 없는 섹션은 false로 끄면 목차에서도 사라집니다.
+
+   ▶ 완성 후에는 페이지 맨 아래 "제작 현황" 패널을 삭제하세요
+     (HTML 하단의 renderBuildPanel() 호출 한 줄만 지우면 됩니다).
+   ===================================================================== */
+
+const THEME = {
+  accent:"#1565d8",        // 주요 색 (링크·강조·선택 상태)
+  accentDeep:"#0f4ba8",
+  accentSoft:"#e9f0fe",
+  point:"#ff7a45"          // 포인트 색 (섹션 라벨·A 표시)
+};
+
+const COURSE = {
+
+  /* ── 기본 정보 ───────────────────────────────── */
+  meta:{
+    과목명:      "",
+    영문명:      "",
+    학기:        "",        // 예: 2026학년도 2학기
+    학교학과:    "",        // 예: 연성대학교 치기공과
+    이수구분:    "",        // 예: 전공필수 / 교양선택
+    학점:        "",        // 예: 2학점
+    시수:        "",        // 예: 주 2시간
+    수업방식:    "",        // 예: 대면 (실습실)
+    수강대상:    "",        // 예: 1학년
+    교과목코드:  "",
+    강의실:      "",
+    요일시간:    ""
+  },
+
+  /* ── 히어로 문구 ─────────────────────────────── */
+  hero:{
+    캐치프레이즈: "",       // 한 줄 후킹 카피
+    리드문:       ""        // 2~3문장 소개
+  },
+
+  /* ── 과목 개요 ───────────────────────────────── */
+  개요:{
+    소제목: "",
+    본문:   []              // 문단 배열. 예: ["첫 문단.", "둘째 문단."]
+  },
+
+  /* ── 학습 목표 ───────────────────────────────── */
+  학습목표:[
+    // { 제목:"", 설명:"" }
+  ],
+
+  /* ── 수업의 특징 ─────────────────────────────── */
+  수업특징:[
+    // { 제목:"", 설명:"" }
+  ],
+
+  /* ── 주차별 강의계획 ─────────────────────────── */
+  주차계획:[
+    // { 주:"1주", 주제:"", 내용:"" }
+  ],
+
+  /* ── 평가 방법 ───────────────────────────────── */
+  평가:[
+    // { 항목:"중간고사", 비율:30, 비고:"" }
+  ],
+
+  /* ── 교재 및 준비물 ──────────────────────────── */
+  교재:{
+    주교재:   "",
+    참고도서: [],           // 문자열 배열
+    준비물:   ""
+  },
+
+  /* ── 담당 교수 ───────────────────────────────── */
+  교수:{
+    이름:   "",
+    직위:   "",             // 예: 교수 / 조교수
+    소속:   "",
+    소개:   "",
+    연구실: "",
+    이메일: "",
+    전화:   "",
+    상담시간:""
+  },
+
+  /* ── 자주 묻는 질문 ──────────────────────────── */
+  faq:[
+    // { q:"", a:"" }
+  ],
+
+  /* ── 수강 안내 ───────────────────────────────── */
+  안내:{
+    수강신청기간: "",
+    문의안내:     "",
+    비고:         ""
+  }
+};
+
+/* 섹션 on/off — 필요 없는 것은 false */
+const SECTIONS = {
+  개요:     true,
+  학습목표: true,
+  수업특징: true,
+  주차계획: true,
+  평가:     true,
+  교재:     true,
+  교수:     true,
+  faq:      true,
+  안내:     true
+};
+
+/* =====================================================================
+   여기부터는 렌더링 코드입니다. 내용을 채울 때는 건드릴 필요 없습니다.
+   ===================================================================== */
+
+const SEC_INFO = {
+  개요:     {id:"overview", nav:"과목 개요", kicker:"과목 개요", h2fallback:"이 과목은"},
+  학습목표: {id:"goals",    nav:"학습 목표", kicker:"학습 목표", h2fallback:"한 학기를 마치면"},
+  수업특징: {id:"features", nav:"수업 특징", kicker:"수업의 특징", h2fallback:"이렇게 진행합니다"},
+  주차계획: {id:"schedule", nav:"강의계획", kicker:"주차별 강의계획", h2fallback:"한 학기 흐름"},
+  평가:     {id:"grading",  nav:"평가",     kicker:"평가 방법",     h2fallback:"성적은 이렇게"},
+  교재:     {id:"books",    nav:"교재",     kicker:"교재 및 준비물", h2fallback:"무엇을 준비하나요"},
+  교수:     {id:"prof",     nav:"담당 교수", kicker:"담당 교수",    h2fallback:"함께할 사람"},
+  faq:      {id:"faq",      nav:"FAQ",      kicker:"자주 묻는 질문", h2fallback:"궁금한 점"},
+  안내:     {id:"contact",  nav:"수강 안내", kicker:"수강 안내",    h2fallback:"신청과 문의"}
+};
+
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const has = v => Array.isArray(v) ? v.length>0 : String(v??"").trim().length>0;
+
+/* 미입력 자리표시자 */
+function ph(field, hint){
+  return `<div class="ph"><b>${esc(field)}</b><em>${esc(hint||"내용을 알려주시면 채워 넣습니다.")}</em></div>`;
+}
+function phInline(field){ return `<span class="ph-inline">${esc(field)} 미입력</span>`; }
+
+/* ── 히어로 ── */
+function renderHero(){
+  const m = COURSE.meta, h = COURSE.hero;
+  const chipDefs = [
+    ["이수구분", m.이수구분], ["학점", m.학점], ["시수", m.시수],
+    ["방식", m.수업방식], ["대상", m.수강대상], ["강의실", m.강의실], ["시간", m.요일시간]
+  ].filter(([,v])=>has(v));
+
+  document.getElementById("hero").innerHTML = `
+    <span class="eyebrow"><i></i>${has(m.학기)?esc(m.학기):"학기 미입력"}${has(m.학교학과)?" · "+esc(m.학교학과):""}</span>
+    <h1>${has(m.과목명)?esc(m.과목명):'<span class="ph-inline">과목명 미입력</span>'}
+      ${has(m.영문명)?`<span class="sub-en">${esc(m.영문명)}</span>`:""}</h1>
+    ${has(h.캐치프레이즈)?`<p class="catch">${esc(h.캐치프레이즈)}</p>`
+      :`<p style="margin:16px 0 0">${phInline("캐치프레이즈")}</p>`}
+    ${has(h.리드문)?`<p class="lede">${esc(h.리드문)}</p>`
+      :`<div style="margin-top:14px;max-width:600px">${ph("리드문","과목을 2~3문장으로 소개하는 문구입니다.")}</div>`}
+    ${chipDefs.length
+      ? `<div class="chips">${chipDefs.map(([k,v])=>`<div class="chip"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>`
+      : `<div style="margin-top:22px">${ph("기본 정보","학점·시수·수업방식·수강대상 등을 알려주세요.")}</div>`}`;
+
+  document.getElementById("navTitle").textContent = has(m.과목명) ? m.과목명 : "강의 소개";
+  document.title = (has(m.과목명)?m.과목명+" — ":"") + "강의 소개";
+}
+
+/* ── 섹션 셸 ── */
+function section(key, bodyHTML, headP){
+  const s = SEC_INFO[key];
+  const h2 = key==="개요" && has(COURSE.개요.소제목) ? COURSE.개요.소제목 : s.h2fallback;
+  return `<section id="${s.id}"><div class="wrap">
+    <div class="sec-head"><p class="kicker">${s.kicker}</p><h2>${esc(h2)}</h2>
+      ${headP?`<p>${esc(headP)}</p>`:""}</div>
+    ${bodyHTML}
+  </div></section>`;
+}
+
+/* ── 각 섹션 본문 ── */
+const BODY = {
+  개요(){
+    const b = COURSE.개요.본문;
+    return has(b)
+      ? `<div class="card prose">${b.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`
+      : ph("과목 개요 본문","무엇을 배우는 과목인지 2~3문단으로 알려주세요.");
+  },
+  학습목표(){
+    const g = COURSE.학습목표;
+    if(!has(g)) return ph("학습 목표","수강 후 학생이 할 수 있게 되는 것을 3~4개 알려주세요.");
+    return `<div class="grid g2">${g.map((x,i)=>`<div class="goal">
+      <span class="n">${i+1}</span>
+      ${has(x.제목)?`<h3>${esc(x.제목)}</h3>`:""}
+      <p>${esc(x.설명||x)}</p></div>`).join("")}</div>`;
+  },
+  수업특징(){
+    const f = COURSE.수업특징;
+    if(!has(f)) return ph("수업의 특징","이 수업만의 진행 방식이나 강점을 2~3개 알려주세요.");
+    return `<div class="grid ${f.length>=3?"g3":"g2"}">${f.map(x=>`<div class="goal">
+      ${has(x.제목)?`<h3>${esc(x.제목)}</h3>`:""}
+      <p>${esc(x.설명||x)}</p></div>`).join("")}</div>`;
+  },
+  주차계획(){
+    const w = COURSE.주차계획;
+    if(!has(w)) return ph("주차별 강의계획","주차별 주제를 알려주세요. 15주 전체가 아니어도 됩니다.");
+    return `<div class="table-scroll"><table>
+      <thead><tr><th>주차</th><th>주제</th><th>내용</th></tr></thead>
+      <tbody>${w.map(r=>`<tr><td class="wk">${esc(r.주)}</td>
+        <td class="topic">${esc(r.주제)||phInline("주제")}</td>
+        <td>${esc(r.내용)||"—"}</td></tr>`).join("")}</tbody></table></div>`;
+  },
+  평가(){
+    const e = COURSE.평가;
+    if(!has(e)) return ph("평가 방법","출석·과제·시험 등의 항목과 비율을 알려주세요.");
+    const sum = e.reduce((a,x)=>a+(Number(x.비율)||0),0);
+    const warn = sum!==100 ? `<p style="margin:12px 2px 0;font-size:.88rem;color:#b8860b;font-weight:700">
+      ⚠ 비율 합계가 ${sum}%입니다. 100%가 되도록 확인해 주세요.</p>` : "";
+    return `<div class="table-scroll"><table>
+      <thead><tr><th>항목</th><th style="width:170px">비율</th><th>비고</th></tr></thead>
+      <tbody>${e.map(x=>{const p=Number(x.비율)||0; return `<tr>
+        <td class="topic">${esc(x.항목)}</td>
+        <td><b>${p}%</b><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div></td>
+        <td>${esc(x.비고)||"—"}</td></tr>`}).join("")}</tbody>
+      <tfoot><tr><td>합계</td><td>${sum}%</td><td></td></tr></tfoot></table></div>${warn}`;
+  },
+  교재(){
+    const t = COURSE.교재;
+    if(!has(t.주교재) && !has(t.참고도서) && !has(t.준비물))
+      return ph("교재 및 준비물","주교재, 참고도서, 준비물을 알려주세요. 없으면 '없음'이라고만 해주셔도 됩니다.");
+    const row = (label, val) => `<div class="goal"><h3>${label}</h3><p>${val}</p></div>`;
+    return `<div class="grid g3">
+      ${row("주교재", has(t.주교재)?esc(t.주교재):phInline("주교재"))}
+      ${row("참고도서", has(t.참고도서)?t.참고도서.map(esc).join("<br>"):phInline("참고도서"))}
+      ${row("준비물", has(t.준비물)?esc(t.준비물):phInline("준비물"))}
+    </div>`;
+  },
+  교수(){
+    const p = COURSE.교수;
+    if(!has(p.이름)) return ph("담당 교수","성함, 직위, 연락처를 알려주세요.");
+    const rows = [["소속",p.소속],["연구실",p.연구실],["이메일",p.이메일],["전화",p.전화],["상담시간",p.상담시간]]
+      .filter(([,v])=>has(v));
+    return `<div class="card"><div class="prof">
+      <div class="avatar">${esc(p.이름.trim().slice(0,1))}</div>
+      <div>
+        <h3 style="margin:0;font-size:1.2rem;letter-spacing:-.02em">${esc(p.이름)}
+          ${has(p.직위)?`<span class="en" style="font-size:.72em">${esc(p.직위)}</span>`:""}</h3>
+        ${has(p.소개)?`<p class="prose" style="margin:8px 0 0">${esc(p.소개)}</p>`:""}
+        ${rows.length?`<ul class="prof-meta">${rows.map(([k,v])=>
+          `<li><span>${k}</span>${esc(v)}</li>`).join("")}</ul>`:""}
+      </div></div></div>`;
+  },
+  faq(){
+    const f = COURSE.faq;
+    if(!has(f)) return ph("자주 묻는 질문","학생들이 실제로 많이 묻는 질문을 알려주세요.");
+    return `<div class="faq">${f.map(x=>`<details><summary>${esc(x.q)}</summary>
+      <div class="a"><span>${esc(x.a)}</span></div></details>`).join("")}</div>`;
+  },
+  안내(){
+    const a = COURSE.안내, p = COURSE.교수;
+    const rows = [["수강신청",a.수강신청기간],["담당",has(p.이름)?p.이름+(has(p.직위)?" "+p.직위:""):""],
+      ["이메일",p.이메일],["전화",p.전화]].filter(([,v])=>has(v));
+    if(!rows.length && !has(a.문의안내))
+      return ph("수강 안내","수강신청 기간과 문의 방법을 알려주세요.");
+    return `<div class="contact">
+      <div><h2>${has(a.문의안내)?esc(a.문의안내):"궁금한 점이 있다면"}</h2>
+        <p>${has(a.비고)?esc(a.비고):"아래 연락처로 문의해 주세요."}</p></div>
+      <div class="rows">${rows.map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join("")}</div>
+    </div>`;
+  }
+};
+
+/* ── 조립 ── */
+function renderAll(){
+  Object.entries(THEME).forEach(([k,v])=>{
+    const map={accent:"--accent",accentDeep:"--accent-deep",accentSoft:"--accent-soft",point:"--point"};
+    if(map[k]) document.documentElement.style.setProperty(map[k], v);
+  });
+
+  renderHero();
+
+  const keys = Object.keys(SEC_INFO).filter(k=>SECTIONS[k]);
+  document.getElementById("main").innerHTML = keys.map(k=>section(k, BODY[k]())).join("");
+  document.getElementById("navList").innerHTML =
+    keys.map(k=>`<li><a href="#${SEC_INFO[k].id}">${SEC_INFO[k].nav}</a></li>`).join("");
+
+  const m = COURSE.meta;
+  document.getElementById("footer").innerHTML =
+    [has(m.학교학과)?esc(m.학교학과):"", has(m.과목명)?esc(m.과목명):"",
+     has(m.교과목코드)?"교과목코드 "+esc(m.교과목코드):"", has(m.학기)?esc(m.학기):""]
+    .filter(Boolean).join(" · ") || "강의 소개 페이지";
+}
+
+/* ── 제작 현황 패널 (완성되면 아래 호출 한 줄을 지우세요) ── */
+function renderBuildPanel(){
+  const missing = [];
+  const chk = (label, val) => { if(!has(val)) missing.push(label); };
+  const m=COURSE.meta, h=COURSE.hero, t=COURSE.교재, p=COURSE.교수, a=COURSE.안내;
+
+  chk("과목명", m.과목명);           chk("영문명", m.영문명);
+  chk("학기", m.학기);               chk("학교·학과", m.학교학과);
+  chk("이수구분", m.이수구분);       chk("학점", m.학점);
+  chk("시수", m.시수);               chk("수업방식", m.수업방식);
+  chk("수강대상", m.수강대상);       chk("교과목코드", m.교과목코드);
+  chk("강의실", m.강의실);           chk("요일·시간", m.요일시간);
+  chk("캐치프레이즈", h.캐치프레이즈); chk("리드문", h.리드문);
+  if(SECTIONS.개요){     chk("개요 소제목", COURSE.개요.소제목); chk("개요 본문", COURSE.개요.본문); }
+  if(SECTIONS.학습목표)  chk("학습 목표", COURSE.학습목표);
+  if(SECTIONS.수업특징)  chk("수업의 특징", COURSE.수업특징);
+  if(SECTIONS.주차계획)  chk("주차별 강의계획", COURSE.주차계획);
+  if(SECTIONS.평가)      chk("평가 방법", COURSE.평가);
+  if(SECTIONS.교재){     chk("주교재", t.주교재); chk("참고도서", t.참고도서); chk("준비물", t.준비물); }
+  if(SECTIONS.교수){     chk("교수 성함", p.이름); chk("직위", p.직위); chk("교수 소개", p.소개);
+                         chk("연구실", p.연구실); chk("이메일", p.이메일); chk("전화", p.전화);
+                         chk("상담시간", p.상담시간); }
+  if(SECTIONS.faq)       chk("FAQ", COURSE.faq);
+  if(SECTIONS.안내){     chk("수강신청 기간", a.수강신청기간); chk("문의 안내 문구", a.문의안내); }
+
+  const allFields = (()=>{ let n=0; const c=()=>n++;
+    ["과목명","영문명","학기","학교학과","이수구분","학점","시수","수업방식","수강대상","교과목코드","강의실","요일시간"].forEach(c);
+    ["캐치프레이즈","리드문"].forEach(c);
+    if(SECTIONS.개요){c();c();} if(SECTIONS.학습목표)c(); if(SECTIONS.수업특징)c();
+    if(SECTIONS.주차계획)c(); if(SECTIONS.평가)c();
+    if(SECTIONS.교재){c();c();c();}
+    if(SECTIONS.교수){c();c();c();c();c();c();c();}
+    if(SECTIONS.faq)c(); if(SECTIONS.안내){c();c();}
+    return n; })();
+
+  const filled = allFields - missing.length;
+  const pct = allFields ? Math.round(filled/allFields*100) : 0;
+
+  const html = `<section id="build"><div class="wrap"><div class="build">
+    <h3>제작 현황 — ${filled} / ${allFields} 항목 (${pct}%)</h3>
+    <p>이 패널은 내용을 채우는 동안만 보이는 것입니다. 완성 후 <code>renderBuildPanel()</code> 호출을 지우면 사라집니다.</p>
+    <div class="meter"><i style="width:${pct}%"></i></div>
+    ${missing.length
+      ? `<ul>${missing.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+      : `<p class="done">✓ 모든 항목이 채워졌습니다. 이제 이 패널을 삭제하세요.</p>`}
+  </div></div></section>`;
+  document.getElementById("main").insertAdjacentHTML("beforeend", html);
+}
+
+renderAll();
+renderBuildPanel();   /* ← 완성되면 이 줄을 삭제하세요 */
+</script>
+</body>
+</html>
